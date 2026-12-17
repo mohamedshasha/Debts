@@ -1,5 +1,5 @@
 // رقم الإصدار يُكتب تلقائياً عند البناء (build.js) — لا حاجة لتغييره يدوياً
-const CACHE = 'shasha-debts-202611231958';
+const CACHE = 'shasha-debts-202612171055';
 const FILES = ['./','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/icon-maskable-192.png','icons/icon-maskable-512.png','icons/logo-small.png'];
 
 self.addEventListener('install', e => {
@@ -15,6 +15,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if(req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // قائمة التراخيص الملغاة تُقرأ دائماً من الإنترنت ولا تُحفظ في الكاش
+  if(new URL(req.url).pathname.endsWith('/revoked.json')) return;
   const nav = req.mode === 'navigate';
   e.respondWith(caches.open(CACHE).then(async cache => {
     const hit = nav ? await cache.match('index.html') : await cache.match(req);
